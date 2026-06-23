@@ -132,33 +132,36 @@ html, body {
     font-size: 22px;
     line-height: 1.55;
     color: var(--fg-color);
+    text-align: justify;
 }
 
 .slide__bullets {
     list-style: none;
-    margin: 12px 0 0 0;
+    margin: 8px 0 0 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
 }
 
 .slide__bullet {
     background: var(--bullet-bg);
     border-left: 6px solid var(--accent-color);
-    padding: 16px 22px;
+    padding: 12px 20px;
     border-radius: 6px;
     font-size: 20px;
-    line-height: 1.5;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+    line-height: 1.4;
+    text-align: justify;
 }
 
 .slide__bullet-term {
     font-weight: 700;
     color: var(--accent-color);
     font-size: 20px;
+}
+
+.slide__bullet-term::after {
+    content: ": ";
 }
 
 .slide__bullet-description {

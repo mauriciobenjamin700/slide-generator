@@ -288,7 +288,7 @@ class SlidePptxService:
 				if index == 0
 				else text_frame.add_paragraph()
 			)
-			target.alignment = PP_ALIGN.LEFT
+			target.alignment = PP_ALIGN.JUSTIFY
 			target.space_after = Pt(12)
 			run = target.add_run()
 			run.text = paragraph
@@ -355,7 +355,7 @@ class SlidePptxService:
 				if index == 0
 				else text_frame.add_paragraph()
 			)
-			target.alignment = PP_ALIGN.LEFT
+			target.alignment = PP_ALIGN.JUSTIFY
 			target.space_after = Pt(10)
 			target.level = 0
 

@@ -98,6 +98,7 @@ class SlideDocxService:
 		elif slide.kind == SlideKind.BULLETS:
 			for bullet in slide.bullets:
 				paragraph = document.add_paragraph(style="List Bullet")
+				paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 				if bullet.term:
 					term_run = paragraph.add_run(f"{bullet.term}: ")
 					term_run.font.bold = True
@@ -107,6 +108,7 @@ class SlideDocxService:
 		else:
 			for paragraph_text in slide.paragraphs:
 				paragraph = document.add_paragraph()
+				paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
 				run = paragraph.add_run(paragraph_text)
 				run.font.size = Pt(12)
 				paragraph.paragraph_format.space_after = Pt(8)
