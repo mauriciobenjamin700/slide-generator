@@ -39,6 +39,8 @@ MIN_BULLET_TAIL_LENGTH: int = 20
 MAX_SECTION_TITLE_LENGTH: int = 90
 MIN_SECTION_TITLE_LENGTH: int = 4
 
+BULLET_MARKERS: tuple[str, ...] = ("-", "*", "•", "–", "—")
+
 SENTENCE_VERB_TOKENS: tuple[str, ...] = (
 	" é ",
 	" são ",
@@ -92,8 +94,34 @@ def _is_junk(line: str) -> bool:
 	return line.strip().lower() in JUNK_LINES
 
 
+def _strip_bullet_marker(line: str) -> str:
+	"""Remove a single leading list marker from a line.
+
+	Accepts the common hand-written bullet prefixes (``-``, ``*``, ``•`` and
+	dashes) so that both ``- Term: description`` and ``Term: description``
+	are recognized as bullets. A marker is only stripped when followed by
+	whitespace, so an intraword hyphen is preserved.
+
+	Args:
+	    line: A single, trimmed line of text.
+
+	Returns:
+	    The line without its leading bullet marker, trimmed.
+	"""
+	for marker in BULLET_MARKERS:
+		if line.startswith(marker):
+			rest: str = line[len(marker) :]
+			if rest[:1].isspace():
+				return rest.strip()
+	return line
+
+
 def _try_parse_bullet(line: str) -> tuple[str, str] | None:
 	"""Detect a `Term: description` bullet line.
+
+	The line may optionally start with a list marker (``-``, ``*``, ``•``),
+	which is stripped before validation so both marked and unmarked bullets
+	parse identically.
 
 	Args:
 	    line: A single, trimmed line of text.
@@ -102,6 +130,7 @@ def _try_parse_bullet(line: str) -> tuple[str, str] | None:
 	    A `(term, description)` pair when the line looks like a bullet,
 	    else None.
 	"""
+	line = _strip_bullet_marker(line)
 	if ":" not in line:
 		return None
 	head, _, tail = line.partition(":")
