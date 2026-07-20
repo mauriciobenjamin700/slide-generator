@@ -199,3 +199,40 @@ async def test_section_heading_can_end_with_question_mark(
     content_slides = [s for s in deck.slides if s.kind == SlideKind.CONTENT]
     assert len(content_slides) == 1
     assert content_slides[0].title == "O que são Sensores e Transdutores?"
+
+
+async def test_bullets_accept_leading_dash_marker(
+    parser: SlideParserService,
+) -> None:
+    """Bullets written with a leading '- ' marker must be recognized.
+
+    The documented ``- Term: description`` form and the bare
+    ``Term: description`` form must produce the same BULLETS slide.
+    """
+    text = (
+        "Aula 1: Periféricos\n"
+        "Capacidades\n"
+        "- Identificar dispositivos: reconhecer cada periférico do setup\n"
+        "- Verificar conexões: distinguir portas USB, HDMI e de rede\n"
+    )
+    deck = await parser.parse(text)
+    bullet_slides = [s for s in deck.slides if s.kind == SlideKind.BULLETS]
+    assert len(bullet_slides) == 1
+    terms = {bullet.term for bullet in bullet_slides[0].bullets}
+    assert terms == {"Identificar dispositivos", "Verificar conexões"}
+
+
+async def test_intraword_hyphen_is_not_treated_as_bullet_marker(
+    parser: SlideParserService,
+) -> None:
+    """A hyphen inside the first word must survive as part of the term."""
+    text = (
+        "Aula 1: Drivers\n"
+        "Conceitos\n"
+        "Plug-and-play: reconhece o dispositivo automaticamente ao "
+        "conectá-lo\n"
+    )
+    deck = await parser.parse(text)
+    bullet_slides = [s for s in deck.slides if s.kind == SlideKind.BULLETS]
+    assert len(bullet_slides) == 1
+    assert bullet_slides[0].bullets[0].term == "Plug-and-play"
