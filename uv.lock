@@ -1,5 +1,5 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.13'",
@@ -1059,16 +1059,16 @@ wheels = [
 
 [[package]]
 name = "pydantic-settings"
-version = "2.14.0"
+version = "2.15.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pydantic" },
     { name = "python-dotenv" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/42/98/c8345dccdc31de4228c039a98f6467a941e39558da41c1744fbe29fa5666/pydantic_settings-2.14.0.tar.gz", hash = "sha256:24285fd4b0e0c06507dd9fdfd331ee23794305352aaec8fc4eb92d4047aeb67d", size = 235709, upload-time = "2026-04-20T13:37:40.293Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/68/ca/31c57507b13119d7d3cfa1576dad2911a4861e3be07b579395f4e9d393f9/pydantic_settings-2.15.0.tar.gz", hash = "sha256:694b793e84f766ba76a90ebdefc01d0a9a045dab0382bee70393da93712ad117", size = 261253, upload-time = "2026-08-07T09:24:57.419Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/01/dd/bebff3040138f00ae8a102d426b27349b9a49acc310fcae7f92112d867e3/pydantic_settings-2.14.0-py3-none-any.whl", hash = "sha256:fc8d5d692eb7092e43c8647c1c35a3ecd00e040fcf02ed86f4cb5458ca62182e", size = 60940, upload-time = "2026-04-20T13:37:38.586Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a4/2bffa9f8e804325a09867f0e9d30795c80ea9f8d62560bd1b6ad6220eb2f/pydantic_settings-2.15.0-py3-none-any.whl", hash = "sha256:0ba092c291c94baceb5eff768aa0d56400a457585bc0175925a5a5510303da42", size = 69413, upload-time = "2026-08-07T09:24:55.839Z" },
 ]
 
 [[package]]
@@ -1376,7 +1376,7 @@ requires-dist = [
     { name = "python-multipart", specifier = ">=0.0.12" },
     { name = "python-pptx", specifier = ">=1.0.2" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.11.2" },
-    { name = "tempest-fastapi-sdk", specifier = ">=0.106.0" },
+    { name = "tempest-fastapi-sdk", specifier = ">=0.245.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.32.0" },
     { name = "weasyprint", specifier = ">=63.0" },
 ]
@@ -1461,21 +1461,37 @@ wheels = [
 ]
 
 [[package]]
+name = "tempest-cli"
+version = "0.3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "ruff" },
+    { name = "typer" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/57/37/b29a19141ea0090d1dde26b3245102d24f877818ffa53c1e81cf2333c2cf/tempest_cli-0.3.0.tar.gz", hash = "sha256:e32d5c627fb621fa9d8e26526f001a31899f12f961ec418d0e8259034b420e80", size = 129659, upload-time = "2026-08-15T17:22:46.487Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/11/88/724c9bcbe12e92586a2e56c26d793f90cb7cb9ff417cfb39f28925a244d9/tempest_cli-0.3.0-py3-none-any.whl", hash = "sha256:d6d652decb225d081ccf74922feefabe39e11732668c2bf85bc77eb3d4f72a5e", size = 27181, upload-time = "2026-08-15T17:22:45.445Z" },
+]
+
+[[package]]
 name = "tempest-fastapi-sdk"
-version = "0.106.0"
+version = "0.245.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "alembic" },
     { name = "click" },
+    { name = "email-validator" },
     { name = "fastapi" },
+    { name = "httpx" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "sqlalchemy", extra = ["asyncio"] },
+    { name = "tempest-cli" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1d/98/ee4a64e8942849ff95672daa3b4646587fb76b57a2fb3aa31b50130d97e8/tempest_fastapi_sdk-0.106.0.tar.gz", hash = "sha256:33e25df78729ddff167e7b138c561625eae93c98b13549b7215bebdcb576e375", size = 1526883, upload-time = "2026-07-06T03:19:13.267Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/39/68c45c4b5b1395d9afe3e272b5226eafdb586e50ac43bb71670e46221423/tempest_fastapi_sdk-0.245.0.tar.gz", hash = "sha256:6e0e31d2155b75ec39ba8373d025ba3e9cc59d761c36229f8a6fb57451a128a4", size = 3760598, upload-time = "2026-08-23T01:41:08.632Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9b/d0/811e9ca583564eb8e9f2701b622e8fbe9ef29627332e30d41e2f3b35edd5/tempest_fastapi_sdk-0.106.0-py3-none-any.whl", hash = "sha256:8399fc1b06a6c4286464b353260f18f702a49e490cec7b028cf2b547f04dbc2e", size = 696385, upload-time = "2026-07-06T03:19:11.351Z" },
+    { url = "https://files.pythonhosted.org/packages/81/d9/67fd158d2ceeedc708f043123350bdca0c317f2f01a972ba173bbc49a9a8/tempest_fastapi_sdk-0.245.0-py3-none-any.whl", hash = "sha256:b6ac913768832c96b9195e74ee20987a54f0b8bf539b65320169efa6344b8b3f", size = 1643563, upload-time = "2026-08-23T01:41:06.008Z" },
 ]
 
 [[package]]
